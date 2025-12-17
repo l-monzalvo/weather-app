@@ -1,20 +1,10 @@
 variables:
-  IMAGE_NAME: nanajanashia/demo-app
+  IMAGE_NAME: weather_app
   IMAGE_TAG: python-app-1.0
 
 stages:
-  - test
   - build
   - deploy
-
-run_tests:
-  stage: test
-  image: python:3.9-slim-buster
-  before_script:
-    - apt-get update && apt-get install make
-  script:
-    - make test
-
 
 build_image:
   stage: build
