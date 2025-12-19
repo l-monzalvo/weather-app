@@ -27,5 +27,5 @@ deploy:
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   script:
-    - docker run -p 6000:6000 lmonzalvo/weather_app:latest
+    - docker run -p 6000:6000 -e FLASK_APP=src/run.py -e FLASK_ENV=development lmonzalvo/weather_app:latest
 
