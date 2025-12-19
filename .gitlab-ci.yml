@@ -13,6 +13,8 @@ build_image:
     - docker:20.10.16-dind
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker login -u lmonzalvo -p M0nterrey2025#
   script:
     - docker build -t weather_app:latest .
     - docker push weather_app:latest
