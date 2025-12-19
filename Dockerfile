@@ -1,13 +1,16 @@
-FROM python:3.9-slim-buster
+FROM python:3.12-slim
 
-ARG srcDir=src
+ARG SRC_DIR=src
+
 WORKDIR /app
-COPY $srcDir/requirements.txt .
+
+COPY $SRC_DIR/requirements.txt .
+
 RUN pip3 install --no-cache-dir -r requirements.txt
 
-COPY $srcDir/run.py .
-COPY $srcDir/app ./app
+COPY . .
 
 EXPOSE 8000
 
-CMD ["gunicorn", "-b", "0.0.0.0:8000", "run:app"]
+CMD ["flask", "run", "--host=0.0.0.0", "--debug"]
+
