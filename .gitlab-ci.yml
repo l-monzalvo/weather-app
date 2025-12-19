@@ -33,6 +33,8 @@ deploy:
 
 ssh-remote:
   stage: ssh 
+  before_script:
+    - chmod 400 $SSH_KEY
   script:
     - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "cat 'Hola $REMOTE_HOST'>/tmp"
 
