@@ -33,6 +33,7 @@ deploy:
 
 ssh-remote:
   stage: ssh 
+  image: alpine
   before_script:
     - chmod 400 $SSH_KEY
   script:
