@@ -33,7 +33,7 @@ deploy:
 
 ssh-remote:
   stage: ssh 
-  image: ubuntu
+  image: ubuntu:22.04
   before_script:
     - chmod 400 $SSH_KEY
   script:
