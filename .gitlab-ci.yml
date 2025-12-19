@@ -4,7 +4,7 @@ variables:
   REMOTE_HOST: lmonzalvo@52.241.252.113
 
 stages:
-  - ssh
+#  - ssh
   - build
   - deploy
 
@@ -23,22 +23,25 @@ build_image:
 
 deploy: 
   stage: deploy
+  image: ubuntu:22.04  
   before_script:
     - chmod 400 $SSH_KEY
   script:
+    - apt update && apt install openssh-client -y    
     - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
         docker ps -aq | xargs docker stop | xargs docker rm &&
         docker run -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
 
-ssh-remote:
-  stage: ssh 
-  image: ubuntu:22.04
-  before_script:
-    - chmod 400 $SSH_KEY
-  script:
-    - apt update && apt install openssh-client -y
-    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "echo 'Hola $REMOTE_HOST'>/tmp/hi.txt"
+
+#ssh-remote:
+#  stage: ssh 
+#  image: ubuntu:22.04
+#  before_script:
+#    - chmod 400 $SSH_KEY
+#  script:
+#    - apt update && apt install openssh-client -y
+#    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "echo 'Hola $REMOTE_HOST'>/tmp/hi.txt"
 
 
 #deploy-local:
