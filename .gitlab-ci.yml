@@ -4,6 +4,7 @@ variables:
   REMOTE_HOST: lmonzalvo@52.241.252.113
 
 stages:
+  - ssh
   - build
   - deploy
 
@@ -29,6 +30,12 @@ deploy:
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
         docker ps -aq | xargs docker stop | xargs docker rm &&
         docker run -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
+
+ssh-remote:
+  stage: ssh 
+  script:
+    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "cat 'Hola $REMOTE_HOST'>/tmp"
+
 
 #deploy-local:
 #  stage: deploy-local
