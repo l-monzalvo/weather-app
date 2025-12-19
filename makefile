@@ -11,8 +11,13 @@ help:  ## 💬 This help message
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
 image:  ## 🔨 Build container image from Dockerfile 
-	docker build . --file build/Dockerfile \
-	--tag $(IMAGE_REG)/$(IMAGE_REPO):$(IMAGE_TAG)
+	docker build -t weather_app .
+
+run-docker: # Execute docker image
+	docker run -d -p 8000:8000 \
+  		-e FLASK_APP=src/run.py \
+  		-e FLASK_ENV=development \
+  		weather_app
 
 run: venv # Setup virtal env and run the server locally  
 	. .venv/bin/activate \
@@ -28,13 +33,7 @@ test-report: venv  ## 🎯 Unit tests for Flask app (with report output)
 
 clean:  ## 🧹 Clean up project
 	rm -rf .venv
-	rm -rf tests/node_modules
-	rm -rf tests/package*
-	rm -rf test-results.xml
 	rm -rf $(SRC_DIR)/app/__pycache__
-	rm -rf $(SRC_DIR)/app/tests/__pycache__
-	rm -rf .pytest_cache
-	rm -rf $(SRC_DIR)/.pytest_cache
 
 venv: # Create virtual environment and load required modules
 	python3 -m venv .venv
