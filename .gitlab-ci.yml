@@ -38,7 +38,7 @@ ssh-remote:
     - chmod 400 $SSH_KEY
   script:
     - apt update && apt install openssh-client -y
-    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "cat 'Hola $REMOTE_HOST'>/tmp"
+    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "cat 'Hola $REMOTE_HOST'>/tmp/hi.txt"
 
 
 #deploy-local:
