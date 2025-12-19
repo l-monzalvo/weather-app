@@ -29,7 +29,6 @@ deploy:
   script:
     - apt update && apt install openssh-client -y    
     - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "
-        ufw allow 8000 &&
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
         docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
 
