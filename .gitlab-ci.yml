@@ -27,6 +27,7 @@ deploy:
   before_script:
     - chmod 400 $SSH_KEY
   script:
+    - ufw allow 8000
     - apt update && apt install openssh-client -y    
     - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
