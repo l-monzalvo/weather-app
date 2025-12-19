@@ -1,13 +1,10 @@
-#!/bin/python3
+from flask import Blueprint, render_template, request
+from flask import render_template, current_app as app
+from .services import get_current_weather
 
-from flask import Flask, render_template, request
-from weather import get_current_weather
-from waitress import serve
+main = Blueprint("main", __name__)
 
-app = Flask(__name__)
-
-
-@app.route('/')
+@app.route("/")
 @app.route('/index')
 def index():
     return render_template('index.html')
@@ -15,18 +12,18 @@ def index():
 
 @app.route('/weather')
 def get_weather():
-    city = request.args.get('city')
 
-    # Check for empty strings or string with only spaces
-    if not bool(city.strip()):
-        # You could render "City Not Found" instead like we do below
-        city = "Mexico City"
+    city = request.args.get('city')
 
     weather_data = get_current_weather(city)
 
-    # City is not found by API
+    # City not found by API
     if not weather_data["cod"] == 200:
         return render_template('city_not_found.html')
+
+    #
+    # call weather.html page and submit variables
+    #
 
     return render_template(
         "weather.html",
@@ -36,6 +33,3 @@ def get_weather():
         feels_like=f"{weather_data['main']['feels_like']:.1f}"
     )
 
-
-if __name__ == "__main__":
-    serve(app, host="0.0.0.0", port=8000)
