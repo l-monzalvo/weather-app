@@ -8,6 +8,7 @@ stages:
 
 build_image:
   stage: build
+  image: docker:20.10.16
   script:
     - docker build -t weather_app .
 
