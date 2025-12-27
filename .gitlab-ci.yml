@@ -34,7 +34,8 @@ deploy:
     echo "[INFO] *** Installing Docker"
     echo "[INFO] ***"
     echo " "
-    apt install docker.io -y > /tmp/docker.out
+    apt-get install docker.io -y
+    # > /tmp/docker.out
     echo " "
     echo "[INFO] ***"
     echo "[INFO] *** Done"
