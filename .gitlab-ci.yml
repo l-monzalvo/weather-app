@@ -29,10 +29,17 @@ deploy:
   script: |
     set -e
     apt update 
+    echo
     echo "[INFO] ***"
     echo "[INFO] *** Installing Docker"
     echo "[INFO] ***"
+    echo 
     apt install docker.io -y
+    echo
+    echo "[INFO] ***"
+    echo "[INFO] *** Done"
+    echo "[INFO] ***"
+    echo 
     ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST "
       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
