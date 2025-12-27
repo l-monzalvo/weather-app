@@ -29,6 +29,9 @@ deploy:
   script: |
     set -e
     apt update 
+    echo "[INFO] ***"
+    echo "[INFO] *** Installing Docker"
+    echo "[INFO] ***"
     apt install docker.io -y
     ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST "
       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
