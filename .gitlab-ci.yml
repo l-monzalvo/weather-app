@@ -28,13 +28,13 @@ deploy:
     - chmod 400 $SSH_KEY_AZURE
   script: |
     set -e
-    apt update 
+    apt update > /dev/null
     echo " "
     echo "[INFO] ***"
     echo "[INFO] *** Installing Docker"
     echo "[INFO] ***"
     echo " "
-    apt install docker.io -y
+    apt install docker.io -y > /tmp/docker.out
     echo " "
     echo "[INFO] ***"
     echo "[INFO] *** Done"
