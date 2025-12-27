@@ -26,11 +26,14 @@ deploy:
   image: ubuntu:22.04  
   before_script:
     - chmod 400 $SSH_KEY_AZURE
-  script:
-    - apt update && apt install openssh-client docker.io -y 
-    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST "
-        docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
-        docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
+  script: |
+    set -e
+    apt update 
+    apt install openssh-client -y
+    apt install docker.io -y
+    ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST "
+      docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
+      docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
 
 
 #ssh-remote:
