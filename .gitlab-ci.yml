@@ -28,7 +28,7 @@ deploy:
     - chmod 400 $SSH_KEY_AZURE
   script: |
     set -e
-    @apt update 
+    apt update 
     echo
     echo "[INFO] ***"
     echo "[INFO] *** Installing Docker"
