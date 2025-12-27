@@ -1,7 +1,7 @@
 variables:
   IMAGE_NAME: lmonzalvo/weather_app
   IMAGE_TAG:  latest
-  REMOTE_HOST: azureadmin@145.190.0.17
+  REMOTE_HOST: lmonzalvo@132.196.99.142
 
 stages:
 #  - ssh
@@ -25,10 +25,10 @@ deploy:
   stage: deploy
   image: ubuntu:22.04  
   before_script:
-    - chmod 400 $SSH_KEY
+    - chmod 400 $SSH_KEY_AZURE
   script:
     - apt update && apt install openssh-client docker.io -y 
-    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "
+    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST "
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
         docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
 
