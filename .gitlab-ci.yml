@@ -41,15 +41,16 @@ deploy:
     echo "[INFO] *** ssh to remote host $REMOTE_HOST"
     echo "[INFO] ***"
     echo " "
-    ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST "
-      sudo apt update && sudo apt install docker.io -y && 
-      sudo usermod -aG docker lmonzalvo &&
-      echo "[INFO] Docker login" &&
-      docker login -u $DOCKER_USER -p $DOCKER_PASSWORD && output="`docker ps -qa`" &&
-      echo "[INFO] $output" &&
-      test -n $output && docker ps -aq | xargs docker stop | xargs docker rm &&
-      echo "[INFO] Running docker" &&
-      docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
+    ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST '
+       sudo apt update && sudo apt install docker.io -y && 
+       sudo usermod -aG docker lmonzalvo &&
+       echo "[INFO] Docker login" &&
+       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
+       echo "[INFO] $output" &&
+       [ "`docker ps -qa`" != "" ] && docker ps -aq | xargs docker stop | xargs docker rm || echo "no image running found" &&
+       echo "[INFO] Running docker" &&
+       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG
+    '
 
 
 #ssh-remote:
