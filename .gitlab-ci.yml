@@ -44,11 +44,11 @@ deploy:
     ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST '
        sudo apt update && sudo apt install docker.io -y && 
        sudo usermod -aG docker lmonzalvo &&
-       echo "[INFO] docker login" &&
+       echo '[INFO] docker login' &&
        docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
-       echo "[INFO] Chapis" &&
-       [ "`docker ps -qa`" != "" ] && docker ps -aq | xargs docker stop | xargs docker rm || echo "No image running found" &&
-       echo "[INFO] Running docker" &&
+       echo '[INFO] Chapis' &&
+       [ "`docker ps -qa`" != "" ] && docker ps -aq | xargs docker stop | xargs docker rm || echo 'No image running found' &&
+       echo '[INFO] Running docker' &&
        docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development lmonzalvo/weather_app:latest
     '
 
