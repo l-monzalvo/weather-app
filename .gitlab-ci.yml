@@ -46,7 +46,7 @@ deploy:
       sudo usermod -aG docker lmonzalvo &&
       echo "[INFO] Docker login" &&
       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
-      if [ ! -z "`docker ps -qa`" ] 
+      if [ -n "`docker ps -qa`" ] 
       then
           echo "[INFO] *** Found another docker image running" 
           docker ps -aq | xargs docker stop | xargs docker rm 
