@@ -45,8 +45,9 @@ deploy:
       sudo apt update && sudo apt install docker.io -y && 
       sudo usermod -aG docker lmonzalvo &&
       echo "[INFO] Docker login" &&
-      docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
-      [ -n "`docker ps -qa`" ] && docker ps -aq | xargs docker stop | xargs docker rm &&
+      docker login -u $DOCKER_USER -p $DOCKER_PASSWORD && output="`docker ps -qa`" &&
+      echo "[INFO] $output" &&
+      [ -n $output ] && docker ps -aq | xargs docker stop | xargs docker rm &&
       echo "[INFO] Running docker" &&
       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
 
