@@ -48,11 +48,7 @@ deploy:
       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
       if [ -n "`docker ps -qa`" ] 
       then
-          echo " "
-          echo "[INFO] ***"
           echo "[INFO] *** Found another docker image running"
-          echo "[INFO] ***" 
-          echo " "
           docker ps -aq | xargs docker stop | xargs docker rm  
       fi &&
       echo "[INFO] Running docker" &&
