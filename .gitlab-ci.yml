@@ -47,10 +47,9 @@ deploy:
        echo "[INFO] Docker login" &&
        docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
        echo "[INFO] $output" &&
-       [ "`docker ps -qa`" != "" ] && docker ps -aq | xargs docker stop | xargs docker rm || echo "no image running found" &&
+       [ "`docker ps -qa`" != "" ] && docker ps -aq | xargs docker stop | xargs docker rm || echo "No image running found" &&
        echo "[INFO] Running docker" &&
-       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG
-    '
+       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG'
 
 
 #ssh-remote:
