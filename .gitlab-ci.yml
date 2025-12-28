@@ -34,14 +34,13 @@ deploy:
     echo "[INFO] *** Installing Docker"
     echo "[INFO] ***"
     echo " "
-    apt-get install docker.io -y
-    # > /tmp/docker.out
     echo " "
     echo "[INFO] ***"
     echo "[INFO] *** Done"
     echo "[INFO] ***"
     echo " "
     ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST "
+      apt update && apt install docker.io -y && 
       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
 
