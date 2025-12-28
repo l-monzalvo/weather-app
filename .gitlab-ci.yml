@@ -48,10 +48,12 @@ deploy:
       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
       if [ -n "`docker ps -qa`" ] 
       then
-          echo "[INFO] *** Found another docker image running" 
-          docker ps -aq | xargs docker stop | xargs docker rm 
-      else
-          echo "[INFO] *** No previous image running" 
+          echo " "
+          echo "[INFO] ***"
+          echo "[INFO] *** Found another docker image running"
+          echo "[INFO] ***" 
+          echo " "
+          docker ps -aq | xargs docker stop | xargs docker rm  
       fi &&
       echo "[INFO] Running docker" &&
       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development $IMAGE_NAME:$IMAGE_TAG"
