@@ -2,13 +2,15 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY src/requirements.txt .
+COPY requirements.txt .
 
 RUN pip3 install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY src .
 
-EXPOSE 8000
+COPY .env .
 
-CMD ["flask", "run", "--host=0.0.0.0", "-p 8000", "--debug"]
+EXPOSE 8015
+
+CMD ["flask", "run", "--host=0.0.0.0", "-p 8015", "--debug"]
 
