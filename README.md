@@ -1,3 +1,41 @@
+```bash
+
+Folder structure
+=================
+
+weather_app
+|
+├── src
+|   |
+|   ├── app
+|   |   |
+|   |   ├── static
+|   |   |   |
+|   |   |   └── css
+|   |   |       |
+|   |   |       └── styles.css
+|   |   |
+|   |   ├── templates
+|   |   |   |
+|   |   |   ├─ city_not_found.html
+|   |   |   ├─ index.html
+|   |   |   └─ weather.html
+|   |   |
+|   |   ├── __init__.py
+|   |   ├── routes.py
+|   |   └── services.py
+|   |   
+|   └── run.py
+|       
+├── .dockerignore
+├── .env
+├── .gitignore
+├── .gitlab-ci.yml
+├── Dockerfile
+├── makefile
+├── README.md
+└── requirements.txt
+
 #
 # Create virtual env and activate it
 #
@@ -15,3 +53,6 @@ http://132.196.99.142:8000/
 
 ssh -i ./ssh/azure_vm_key lmonzalvo@132.196.99.142  
 
+
+
+```
