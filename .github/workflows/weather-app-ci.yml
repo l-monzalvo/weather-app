@@ -38,3 +38,11 @@ jobs:
         flask --app src/run.py run -p 8015 --debug &
         sleep 5
         curl -f http://127.0.0.1:8015 || exit 1
+
+    - name: Azure Login
+      uses: azure/login@v2
+      with:
+        client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
