@@ -16,6 +16,10 @@ jobs:
       SECRET_KEY: test-secret-key
 
     steps:
+    - name: Add local domain
+      run: |
+        echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
+
     - name: Checkout repository
       uses: actions/checkout@v4
 
@@ -24,9 +28,7 @@ jobs:
       with:
         python-version: "3.11"
 
-    - name: Add local domain
-      run: |
-        echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
+
 
 
     - name: Install dependencies
