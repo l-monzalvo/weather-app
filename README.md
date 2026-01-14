@@ -54,5 +54,14 @@ http://132.196.99.142:8000/
 ssh -i ./ssh/azure_vm_key lmonzalvo@132.196.99.142  
 
 
+git remote -v
+
+origin	git@gitlab.com:lmonzalvo-group/weather_app.git (fetch)
+origin	git@gitlab.com:lmonzalvo-group/weather_app.git (push)
+
+origin	git@192.168.100.83:lmonzalvo/weather-app.git (fetch)
+
+git@192.168.100.83:lmonzalvo/weather-app.git
+
 
 ```
