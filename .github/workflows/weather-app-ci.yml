@@ -1,0 +1,40 @@
+name: Flask CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: python:3.12-slim
+
+    env:
+      FLASK_ENV: testing
+      FLASK_APP: app.py
+      SECRET_KEY: test-secret-key
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run tests
+      run: |
+        pytest -v
+
+    - name: Check Flask app starts
+      run: |
+        flask run --host=127.0.0.1 --port=5000 &
+        sleep 5
+        curl -f http://127.0.0.1:5000 || exit 1
