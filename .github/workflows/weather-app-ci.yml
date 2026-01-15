@@ -39,6 +39,10 @@ jobs:
         sleep 5
         curl -f http://127.0.0.1:8015 || exit 1
 
+    - name: Install Azure CLI
+      run: |
+        curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+
     - name: Azure Login
       uses: azure/login@v2
       with:
