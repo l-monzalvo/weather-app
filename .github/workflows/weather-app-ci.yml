@@ -15,6 +15,7 @@ jobs:
       FLASK_ENV: testing
       FLASK_APP: app.py
       SECRET_KEY: test-secret-key
+      
     steps:
     - name: Add local domain
       run: |
