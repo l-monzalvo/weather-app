@@ -16,7 +16,9 @@ jobs:
       FLASK_APP: app.py
       SECRET_KEY: test-secret-key
 
+      
     steps:
+
 
     - name: Add local domain
       run: |
@@ -25,3 +27,27 @@ jobs:
 
     - name: Checkout repository
       uses: actions/checkout@v4
+
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+
+    - name: Check Flask app starts
+      run: |
+
+        AZ_SITE_NAME="weather-app-`git rev-parse --short HEAD`"
+        echo "SITE NAME ********** $AZ_SITE_NAME"
+
+        flask --app src/run.py run -p 8015 --debug &
+        sleep 5
+        curl -f http://127.0.0.1:8015 || exit 1
+
