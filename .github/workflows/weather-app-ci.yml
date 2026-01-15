@@ -40,10 +40,9 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
-        
+
     - name: Check Flask app starts
       run: |
-
         AZ_SITE_NAME="weather-app-`git rev-parse --short HEAD`"
         echo "SITE NAME ********** $AZ_SITE_NAME"
 
