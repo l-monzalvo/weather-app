@@ -1,4 +1,4 @@
-name: weather-app CI
+name: weather
 
 on:
   push:
