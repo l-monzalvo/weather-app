@@ -77,5 +77,13 @@ az ad sp create-for-rbac \
 }
 
 
+To use the access token from your Docker CLI client:
+1. Run
+    docker login -u lmonzalvo
+    
+2. At the password prompt, enter the personal access token.
+    dckr_pat_3KqR59UDEsk3ji8UnD4r5fERJ5E
+
+
 
 ```

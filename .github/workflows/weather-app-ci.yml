@@ -7,6 +7,7 @@ on:
     branches: [ "main" ]
 
 jobs:
+
   test:
     runs-on: ubuntu-latest
 
@@ -56,21 +57,25 @@ jobs:
         IMAGE_NAME: "lmonzalvo/weather_app"
         IMAGE_TAG: "latest" 
 
+  azure:
+    
+    needs: test
+    runs-on: ubuntu
+    steps:
 
     - name: Install Azure CLI
       run: |
         curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
-
     - name: Azure CLI Login (Service Principal)
       run: |
-        az login \
+          az login \
           --service-principal \
           -u "$AZURE_CLIENT_ID" \
           -p "$AZURE_CLIENT_SECRET" \
           --tenant "$AZURE_TENANT_ID"
 
-        az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+          az account set --subscription "$AZURE_SUBSCRIPTION_ID"
       env:
         AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
         AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
