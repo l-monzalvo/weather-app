@@ -80,10 +80,20 @@ jobs:
 
     steps:
 
+    - name: Add local domain
+      run: |
+        echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
+
+
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+
     - name: Install Azure CLI
       run: |
         curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
+        
     - name: Azure CLI Login (Service Principal)
       run: |
         az login \
