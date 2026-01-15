@@ -25,7 +25,7 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-      
+
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
@@ -43,6 +43,18 @@ jobs:
         flask --app src/run.py run -p 8015 --debug &
         sleep 5
         curl -f http://127.0.0.1:8015 || exit 1
+
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+
+    - name: Build Docker image
+      run: |
+        docker build -t $(IMAGE_NAME):$(IMAGE_TAG) .
+      env:
+        IMAGE_NAME: "lmonzalvo/weather_app"
+        IMAGE_TAG: "latest" 
 
 
     - name: Install Azure CLI
@@ -72,4 +84,15 @@ jobs:
         az account list -o table
 
 
-
+    - name: Deploy app in Azure
+      run: | 
+        az group create --resource-group $(AZURE_RES_GROUP) --location $(AZURE_REGION) -o table
+        az deployment group create --template-file deploy/webapp.bicep \
+          --resource-group $(AZURE_RES_GROUP) \
+          --parameters webappName=$(AZURE_SITE_NAME) \
+          --parameters webappImage=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_TAG) -o table 
+      env:
+        AZURE_RES_GROUP: ${{ secrets.AZURE_CLIENT_ID }}
+        AZURE_REGION: ${{ secrets.AZURE_CLIENT_SECRET }}
+        AZURE_SITE_NAME: ${{ secrets.AZURE_TENANT_ID }}
+        AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
