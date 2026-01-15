@@ -57,7 +57,7 @@ jobs:
       run: |
         echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
 
-        
+
     - name: Checkout repository
       uses: actions/checkout@v4
 
@@ -107,7 +107,8 @@ jobs:
 
 
     - name: Deploy app in Azure
-      run: | 
+      run: |
+        AZURE_SITE_NAME="weather-app-$(git rev-parse --short HEAD)" 
         az group create --resource-group $AZURE_RES_GROUP --location $AZURE_REGION -o table
         az deployment group create --template-file deploy/webapp.bicep \
             --resource-group $AZURE_RES_GROUP \
@@ -116,7 +117,7 @@ jobs:
       env:
         AZURE_RES_GROUP: "weather-app-rg"
         AZURE_REGION: "centralus"
-        AZURE_SITE_NAME: "weather-app-$(shell git rev-parse --short HEAD)"
+        AZURE_SITE_NAME: "weather-app-$(git rev-parse --short HEAD)"
         IMAGE_REPO: docker.io
         IMAGE_NAME: lmonzalvo/weather_app
         IMAGE_TAG : latest
