@@ -2,8 +2,13 @@ VENV := .venv
 PYTHON := $(VENV)/bin/python3
 PIP := $(VENV)/bin/pip3
 
+IMAGE_REPO := docker.io
 IMAGE_NAME := lmonzalvo/weather_app
 IMAGE_TAG  := latest
+
+AZURE_RES_GROUP ?= weather-app-rg
+AZURE_REGION ?= centralus
+AZURE_SITE_NAME ?= weather-app-$(shell git rev-parse --short HEAD)
 
 # Used by `test-api` target
 TEST_HOST ?= localhost:5000
@@ -83,7 +88,23 @@ image-push: ## Post image in docker hub
 
 #docker run --rm -it lmonzalvo/weather_app:latest find .
 
+
+az-deploy:  ## 🚀 Deploy web app to Azure  
+	az group create --resource-group $(AZURE_RES_GROUP) --location $(AZURE_REGION) -o table
+	az deployment group create --template-file deploy/webapp.bicep \
+		--resource-group $(AZURE_RES_GROUP) \
+		--parameters webappName=$(AZURE_SITE_NAME) \
+		--parameters webappImage=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_TAG) -o table 
+	@echo "### 🚀 Web app deployed to https://$(AZURE_SITE_NAME).azurewebsites.net/"
+
+
+az-undeploy:  ## 💀 Remove from Azure 
+	@echo "### WARNING! Going to delete $(AZURE_RES_GROUP) 😲"
+	az group delete -n $(AZURE_RES_GROUP) -o table --no-wait
+
+
 health: ## 💚 health check
 	@echo "Health:" && \
 	curl http://localhost:8015/health && \
 	echo ""
+
