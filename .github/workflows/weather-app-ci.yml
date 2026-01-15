@@ -22,8 +22,7 @@ jobs:
     - name: Add local domain
       run: |
         echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
-        AZ_SITE_NAME="weather-app-`git rev-parse --short HEAD`"
-        echo "SITE NAME ********** $AZ_SITE_NAME"
+  
 
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -43,6 +42,10 @@ jobs:
 
     - name: Check Flask app starts
       run: |
+
+        AZ_SITE_NAME="weather-app-`git rev-parse --short HEAD`"
+        echo "SITE NAME ********** $AZ_SITE_NAME"
+
         flask --app src/run.py run -p 8015 --debug &
         sleep 5
         curl -f http://127.0.0.1:8015 || exit 1
