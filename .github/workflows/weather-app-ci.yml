@@ -15,8 +15,9 @@ jobs:
       FLASK_ENV: testing
       FLASK_APP: app.py
       SECRET_KEY: test-secret-key
-      
+
     steps:
+
     - name: Add local domain
       run: |
         echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
@@ -119,7 +120,7 @@ jobs:
 
 
     - name: Deploy app in Azure
-      run: | 
+      run: |
         AZ_SITE_NAME="weather-app-`git rev-parse --short HEAD`"
         az group create --resource-group $AZURE_RES_GROUP --location $AZURE_REGION -o table
         az deployment group create --template-file deploy/webapp.bicep \
@@ -131,7 +132,7 @@ jobs:
       env:
         AZURE_RES_GROUP: weather-app-rg
         AZURE_REGION: centralus
-        AZURE_SITE_NAME: weatherr
+        AZURE_SITE_NAME: weatherrr
         IMAGE_REPO: docker.io
         IMAGE_NAME: lmonzalvo/weather_app
         IMAGE_TAG : latest
