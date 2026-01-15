@@ -40,4 +40,13 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+        
+    - name: Check Flask app starts
+      run: |
 
+        AZ_SITE_NAME="weather-app-`git rev-parse --short HEAD`"
+        echo "SITE NAME ********** $AZ_SITE_NAME"
+
+        flask --app src/run.py run -p 8015 --debug &
+        sleep 5
+        curl -f http://127.0.0.1:8015 || exit 1
