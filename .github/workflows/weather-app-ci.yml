@@ -1,4 +1,4 @@
-name: Flask CI
+name: weather-app CI
 
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
     - name: Add local domain
       run: |
         echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
-  
+
 
     - name: Checkout repository
       uses: actions/checkout@v4
