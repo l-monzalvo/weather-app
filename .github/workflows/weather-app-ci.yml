@@ -46,13 +46,18 @@ jobs:
         sleep 5
         curl -f http://127.0.0.1:8015 || exit 1
 
-        
+
   docker:
     needs: test
     runs-on: ubuntu-latest
 
     steps:
 
+    - name: Add local domain
+      run: |
+        echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
+
+        
     - name: Checkout repository
       uses: actions/checkout@v4
 
