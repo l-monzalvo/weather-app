@@ -64,4 +64,18 @@ origin	git@192.168.100.83:lmonzalvo/weather-app.git (fetch)
 git@192.168.100.83:lmonzalvo/weather-app.git
 
 
+az ad sp create-for-rbac \
+  --name gitea-ci-sp \
+  --role Contributor \
+  --scopes /subscriptions/dbf31078-ebb2-4d3e-a064-9c017f7701f4
+
+{
+  "appId": "61f393d3-95c4-4bad-8e09-5d238e704677",
+  "displayName": "gitea-ci-sp",
+  "password": "SD58Q~9WvYjfS0aYxPG0~6ylmUjGW3jFxFrrsaEl",
+  "tenant": "bc4ee44a-38b5-462a-9269-1746d803f8e7"
+}
+
+
+
 ```
