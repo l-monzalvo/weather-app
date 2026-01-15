@@ -45,7 +45,11 @@ jobs:
         sleep 5
         curl -f http://127.0.0.1:8015 || exit 1
 
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
 
+    steps:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
 
@@ -59,9 +63,9 @@ jobs:
 
 
   azure:
-
-    needs: test
+    needs: docker
     runs-on: ubuntu-latest
+
     steps:
 
     - name: Install Azure CLI
@@ -70,13 +74,13 @@ jobs:
 
     - name: Azure CLI Login (Service Principal)
       run: |
-          az login \
+        az login \
           --service-principal \
           -u "$AZURE_CLIENT_ID" \
           -p "$AZURE_CLIENT_SECRET" \
           --tenant "$AZURE_TENANT_ID"
 
-          az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+        az account set --subscription "$AZURE_SUBSCRIPTION_ID"
       env:
         AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
         AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -92,13 +96,17 @@ jobs:
 
     - name: Deploy app in Azure
       run: | 
-        az group create --resource-group $(AZURE_RES_GROUP) --location $(AZURE_REGION) -o table
+        az group create --resource-group $AZURE_RES_GROUP --location $AZURE_REGION -o table
         az deployment group create --template-file deploy/webapp.bicep \
-          --resource-group $(AZURE_RES_GROUP) \
-          --parameters webappName=$(AZURE_SITE_NAME) \
-          --parameters webappImage=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_TAG) -o table 
+            --resource-group $AZURE_RES_GROUP \
+            --parameters webappName=$AZURE_SITE_NAME \
+            --parameters webappImage=$IMAGE_REPO/$IMAGE_NAME:$IMAGE_TAG -o table 
       env:
-        AZURE_RES_GROUP: ${{ secrets.AZURE_CLIENT_ID }}
-        AZURE_REGION: ${{ secrets.AZURE_CLIENT_SECRET }}
-        AZURE_SITE_NAME: ${{ secrets.AZURE_TENANT_ID }}
-        AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+        AZURE_RES_GROUP: "weather-app-rg"
+        AZURE_REGION: "centralus"
+        AZURE_SITE_NAME: "weather-app-$(shell git rev-parse --short HEAD)"
+        IMAGE_REPO: docker.io
+        IMAGE_NAME: lmonzalvo/weather_app
+        IMAGE_TAG : latest
+
+
