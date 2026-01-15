@@ -120,7 +120,7 @@ jobs:
 
     - name: Deploy app in Azure
       run: | 
-        AZ_SITE_NAME="weather-app-`git rev-parse --short HEAD`"
+
         az group create --resource-group $AZURE_RES_GROUP --location $AZURE_REGION -o table
         az deployment group create --template-file deploy/webapp.bicep \
             --resource-group $AZURE_RES_GROUP \
