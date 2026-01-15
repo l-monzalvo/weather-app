@@ -57,10 +57,11 @@ jobs:
         IMAGE_NAME: "lmonzalvo/weather_app"
         IMAGE_TAG: "latest" 
 
+
   azure:
-    
+
     needs: test
-    runs-on: ubuntu
+    runs-on: ubuntu-latest
     steps:
 
     - name: Install Azure CLI
