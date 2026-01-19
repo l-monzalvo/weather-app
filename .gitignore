@@ -1,3 +1,4 @@
 .venv
+.env-repos
 .pytest_cache
 __pycache__

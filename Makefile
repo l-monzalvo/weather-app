@@ -1,3 +1,7 @@
+include .env-repos
+export
+MAKEFILE_LIST = Makefile
+
 VENV := .venv
 PYTHON := $(VENV)/bin/python3
 PIP := $(VENV)/bin/pip3
@@ -18,8 +22,10 @@ SRC_DIR := src
 
 .DEFAULT_GOAL := help
 
+
 help:  ## 💬 This help message
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
+
 
 all: venv pip run ## 🏃 run all the targets 
 
@@ -59,7 +65,9 @@ pip: ## 🔨 install required libraries/modules
 
 clean:  ## 🧹 Clean up project
 	rm -rf .venv
-	rm -rf $(SRC_DIR)/app/__pycache__
+	@find . \
+		\( -path "./.git" -o -path "./.venv" \) -prune \
+  		-o -type d -name "__pycache__" -print -exec rm -rf {} +
 
 
 run: ## 🏃run app   
@@ -83,10 +91,8 @@ image-run: ## 🏃 Execute docker image
 
 
 image-push: ## Post image in docker hub
+	docker login -u $$DOCKER_USER -p $${DUCKER_ADMIN_TOKEN} && \
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)
-
-
-#docker run --rm -it lmonzalvo/weather_app:latest find .
 
 
 az-deploy:  ## 🚀 Deploy web app to Azure  
@@ -107,4 +113,13 @@ health: ## 💚 health check
 	@echo "Health:" && \
 	curl http://localhost:8015/health && \
 	echo ""
+
+
+envar:	## test env var
+	@echo "DOCKER_USER=$${DOCKER_USER}"
+	@echo "MAKEFILE_LIST=$(MAKEFILE_LIST)"
+	
+
+
+
 
