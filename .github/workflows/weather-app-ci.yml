@@ -70,6 +70,12 @@ jobs:
       uses: docker/setup-buildx-action@v3
 
 
+    - name: Login to Gitea Registry
+      run: |
+        echo "${{ secrets.PKG_ACCESS_TOKEN }}" | docker login gitea.timeless.mx:3030 \
+          -u  ${{ secrets.PKG_USER }} --password-stdin
+
+          
     - name: Build Docker image
       run: |
         docker build -t $IMAGE_NAME:$IMAGE_VERSION .
