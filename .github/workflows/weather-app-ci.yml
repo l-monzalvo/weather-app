@@ -1,10 +1,12 @@
-name: weather
+name: weather-app-ci
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: "lmonzalvo/weather_app"
+  IMAGE_VERSION: "latest" 
 
 jobs:
 
@@ -18,7 +20,6 @@ jobs:
 
 
     steps:
-
 
     - name: Add local domain
       run: |
@@ -54,10 +55,9 @@ jobs:
 
     steps:
 
-
     - name: Add local domain
       run: |
-        echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
+        echo "192.168.100.83 gitea.timeless.mx" | sudo tee -a /etc/hosts
 
 
     - name: Checkout repository
@@ -70,10 +70,14 @@ jobs:
 
     - name: Build Docker image
       run: |
-        docker build -t $IMAGE_NAME:$IMAGE_TAG .
-      env:
-        IMAGE_NAME: "lmonzalvo/weather_app"
-        IMAGE_TAG: "latest" 
+        docker build -t $IMAGE_NAME:$IMAGE_VERSION .
+
+    - name: Tag image
+      run: docker tag ${IMAGE_NAME}:${IMAGE_VERSION} gitea.timeless.mx:3030/lmonzalvo/${IMAGE_NAME}:${IMAGE_VERSION}
+
+
+    - name: Push image
+      run: docker push gitea.timeless.mx:3030/lmonzalvo/${IMAGE_NAME}:${IMAGE_VERSION}
 
 
   azure:
@@ -81,11 +85,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       
     - name: Add local domain
       run: |
-        echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
+        echo "192.168.100.83 gitea.timeless.mx" | sudo tee -a /etc/hosts
 
 
     - name: Checkout repository
@@ -127,7 +130,7 @@ jobs:
         az deployment group create --template-file deploy/webapp.bicep \
             --resource-group $AZURE_RES_GROUP \
             --parameters webappName=$AZURE_SITE_NAME \
-            --parameters webappImage=$IMAGE_REPO/$IMAGE_NAME:$IMAGE_TAG -o table 
+            --parameters webappImage=$IMAGE_REPO/$IMAGE_NAME:$IMAGE_VERSION -o table 
 
         echo "[INFO| *** web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
       env:
@@ -135,7 +138,7 @@ jobs:
         AZURE_REGION: centralus
         AZ_SITE_NAME: weather
         IMAGE_REPO: docker.io
-        IMAGE_NAME: lmonzalvo/weather_app
-        IMAGE_TAG : latest
+
+
 
 
