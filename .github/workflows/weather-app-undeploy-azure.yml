@@ -39,12 +39,12 @@ jobs:
 
     - name: undeploy app in Azure
       run: |
-        az group delete -n $(AZURE_RES_GROUP) -o table --no-wait
+        az group delete -n ${AZURE_RES_GROUP} -o table --no-wait
         
       env:
         AZURE_RES_GROUP: weather-app-rg
 
-        
+
 
 
 
