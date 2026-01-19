@@ -4,7 +4,7 @@ PIP := $(VENV)/bin/pip3
 
 IMAGE_REPO := docker.io
 IMAGE_NAME := lmonzalvo/weather_app
-IMAGE_TAG  := latest
+IMAGE_VERSION  := latest
 
 AZURE_RES_GROUP ?= weather-app-rg
 AZURE_REGION ?= centralus
@@ -68,22 +68,22 @@ run: ## 🏃run app
 
 
 image:  ## 🔨 Build container image from Dockerfile 
-	docker build -t $(IMAGE_NAME):$(IMAGE_TAG) .
+	docker build -t $(IMAGE_NAME):$(IMAGE_VERSION) .
 
 
 image-ls: ## 📜 list image content
-	docker run --rm -it $(IMAGE_NAME):$(IMAGE_TAG) ls -la
+	docker run --rm -it $(IMAGE_NAME):$(IMAGE_VERSION) ls -la
 
 
 image-run: ## 🏃 Execute docker image
 	docker run -p 8015:8015 \
   		-e FLASK_APP=run.py \
   		-e FLASK_ENV=development \
-  		$(IMAGE_NAME):$(IMAGE_TAG)
+  		$(IMAGE_NAME):$(IMAGE_VERSION)
 
 
 image-push: ## Post image in docker hub
-	docker push $(IMAGE_NAME):$(IMAGE_TAG)
+	docker push $(IMAGE_NAME):$(IMAGE_VERSION)
 
 
 #docker run --rm -it lmonzalvo/weather_app:latest find .
@@ -94,7 +94,7 @@ az-deploy:  ## 🚀 Deploy web app to Azure
 	az deployment group create --template-file deploy/webapp.bicep \
 		--resource-group $(AZURE_RES_GROUP) \
 		--parameters webappName=$(AZURE_SITE_NAME) \
-		--parameters webappImage=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_TAG) -o table 
+		--parameters webappImage=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_VERSION) -o table 
 	@echo "### 🚀 Web app deployed to https://$(AZURE_SITE_NAME).azurewebsites.net/"
 
 
