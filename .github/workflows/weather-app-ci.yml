@@ -75,7 +75,7 @@ jobs:
         echo "${{ secrets.PKG_ACCESS_TOKEN }}" | docker login gitea.timeless.mx:3030 \
           -u  ${{ secrets.PKG_USER }} --password-stdin
 
-          
+
     - name: Build Docker image
       run: |
         docker build -t $IMAGE_NAME:$IMAGE_VERSION .
@@ -97,7 +97,7 @@ jobs:
       
     - name: Add local domain
       run: |
-        echo "192.168.100.83 gitea.timeless.mxx" | sudo tee -a /etc/hosts
+        echo "192.168.100.83 gitea.timeless.mx" | sudo tee -a /etc/hosts
 
 
     - name: Checkout repository
@@ -145,8 +145,8 @@ jobs:
       env:
         AZURE_RES_GROUP: weather-app-rg
         AZURE_REGION: centralus
-        AZ_SITE_NAME: weather
-        IMAGE_REPO: docker.io
+        IMAGE_REPO: gitea.timeless.mx
+#        IMAGE_REPO: docker.io
 
 
 
