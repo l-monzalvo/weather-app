@@ -59,7 +59,7 @@ jobs:
 
     - name: Add local domain
       run: |
-        echo "192.168.100.83 gitea.timeless.mx" | sudo tee -a /etc/hosts
+        echo "192.168.100.83 lenovo-lms" | sudo tee -a /etc/hosts
 
 
     - name: Checkout repository
@@ -74,7 +74,7 @@ jobs:
       run: |
         docker build -t $IMAGE_NAME:$IMAGE_VERSION .
 
-        
+
     - name: Tag image
       run: docker tag ${IMAGE_NAME}:${IMAGE_VERSION} gitea.timeless.mx:3030/lmonzalvo/${IMAGE_NAME}:${IMAGE_VERSION}
 
