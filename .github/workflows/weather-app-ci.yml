@@ -44,6 +44,7 @@ jobs:
     - name: Run pytest
       run: |
         pytest -v 
+        pytest --cov
 
 
     - name: Check Flask app starts

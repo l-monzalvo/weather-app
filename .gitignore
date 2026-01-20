@@ -4,3 +4,4 @@
 .coverage
 __pycache__
 weather_app.egg-info/
+test-report.*
