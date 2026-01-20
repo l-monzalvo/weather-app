@@ -3,15 +3,17 @@ from flask import render_template, current_app as app
 from .services import get_current_weather
 from flask import jsonify
 
-main = Blueprint("main", __name__)
+bp = Blueprint("main", __name__)
 
-@app.route("/")
-@app.route('/index')
+#main = Blueprint("main", __name__)
+
+@bp.route("/")
+@bp.route('/index')
 def index():
     return render_template('index.html')
 
 
-@app.route('/weather')
+@bp.route('/weather')
 def get_weather():
 
     city = request.args.get('city')
@@ -34,6 +36,7 @@ def get_weather():
         feels_like=f"{weather_data['main']['feels_like']:.1f}"
     )
 
-@app.route('/health')
+@bp.route('/health')
 def health():
     return jsonify({"status": "ok"})
+

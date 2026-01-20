@@ -85,5 +85,8 @@ To use the access token from your Docker CLI client:
     dckr_pat_3KqR59UDEsk3ji8UnD4r5fERJ5E
 
 
+# activate venv first
+python -c "from app import create_app; app=create_app(); print(app.url_map)"
+
 
 ```

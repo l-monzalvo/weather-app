@@ -4,6 +4,7 @@ MAKEFILE_LIST = Makefile
 
 VENV := .venv
 PYTHON := $(VENV)/bin/python3
+PYTEST := $(VENV)/bin/pytest
 PIP := $(VENV)/bin/pip3
 
 IMAGE_REPO := docker.io
@@ -30,14 +31,14 @@ help:  ## 💬 This help message
 all: venv pip run ## 🏃 run all the targets 
 
 
-test: venv  ## 🎯 Unit tests for Flask app
-	. .venv/bin/activate \
-	&& pytest -v
+test: venv  ## 🎯 Tests for Flask app
+	$(PYTEST) -v
+	$(PYTEST) --cov
 
 
-test-report: venv  ## 🎯 Unit tests for Flask app (with report output)
-	. .venv/bin/activate \
-	&& pytest -v --junitxml=test-results.xml
+test-report: ## 🎯 Unit tests for Flask app (with report output)
+	$(PYTEST) -v --html=test-report.html --self-contained-html
+	$(PYTEST) -v --junitxml=test-report.xml
 
 
 venv: ## 🔨 Set virtual env 
@@ -58,13 +59,17 @@ pip: ## 🔨 install required libraries/modules
 		$(PIP) install --upgrade pip; \
  		$(PIP) install flask; \
 		$(PIP) install dotenv; \
-		$(PIP) install requests \
+		$(PIP) install requests; \
+		$(PIP) install pytest; \
+		$(PIP) install pytest-cov; \
+		$(PIP) install pytest-html; \
 		$(PIP) freeze > requirements.txt; \
-	fi
+	fi; \
+	$(PIP) install -e .
 
 
 clean:  ## 🧹 Clean up project
-	rm -rf .venv
+	rm -rf .venv test-report.* .coverage .pytest_cache
 	@find . \
 		\( -path "./.git" -o -path "./.venv" \) -prune \
   		-o -type d -name "__pycache__" -print -exec rm -rf {} +
