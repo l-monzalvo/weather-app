@@ -58,9 +58,12 @@ pip: ## 🔨 install required libraries/modules
 		$(PIP) install --upgrade pip; \
  		$(PIP) install flask; \
 		$(PIP) install dotenv; \
-		$(PIP) install requests \
+		$(PIP) install requests; \
+		$(PIP) install pytest; \
+		$(PIP) install pytest-cov; \
 		$(PIP) freeze > requirements.txt; \
-	fi
+	fi; \
+	$(PIP) install -e .
 
 
 clean:  ## 🧹 Clean up project

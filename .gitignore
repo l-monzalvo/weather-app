@@ -1,4 +1,6 @@
 .venv
 .env-repos
 .pytest_cache
+.coverage
 __pycache__
+weather_app.egg-info/
