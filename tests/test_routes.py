@@ -5,12 +5,16 @@ def test_index_page(client):
     
 def test_weather_city_page(client):
     response = client.get("/weather?city=pachuca")
-    assert response.status_code == 404
+    print(str(response))
+#    assert response.get_data(as_text=True) == "Polo"
+#    assert response.result["name"] == "Pachuca"
+    assert response.status_code == 200
     
     
 def test_health_page(client):
     response = client.get("/health")
-    assert response.status_code == 404
+    assert response.json == {"status": "ok"}
+#    assert response.status_code == 200
 
 
 def test_weather_city_not_found(client, monkeypatch):

@@ -10,7 +10,7 @@
 # is initialized. Marks a directory as a Python package.
 #
 
-
+'''
 from flask import Flask
 
 def create_app(test_config=None):
@@ -26,6 +26,7 @@ def create_app(test_config=None):
     return app
 
 '''
+
 from flask import Flask
 
 def create_app(test_config=None):
@@ -38,4 +39,3 @@ def create_app(test_config=None):
     app.register_blueprint(bp)
 
     return app
-'''

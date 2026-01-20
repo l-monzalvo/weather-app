@@ -69,7 +69,7 @@ pip: ## 🔨 install required libraries/modules
 
 
 clean:  ## 🧹 Clean up project
-	rm -rf .venv
+	rm -rf .venv test-report.* .coverage .pytest_cache
 	@find . \
 		\( -path "./.git" -o -path "./.venv" \) -prune \
   		-o -type d -name "__pycache__" -print -exec rm -rf {} +
