@@ -56,12 +56,13 @@ ssh -i ./ssh/azure_vm_key lmonzalvo@132.196.99.142
 
 git remote -v
 
+# Gitlab
 origin	git@gitlab.com:lmonzalvo-group/weather_app.git (fetch)
-origin	git@gitlab.com:lmonzalvo-group/weather_app.git (push)
 
-origin	git@192.168.100.83:lmonzalvo/weather-app.git (fetch)
+git remote add origin	git@gitlab.com:lmonzalvo-group/weather_app.git
 
-git@192.168.100.83:lmonzalvo/weather-app.git
+# Gitea:
+git remote add origin	gitea@gitea.timeless.mx:lmonzalvo/weather-app.git
 
 
 az ad sp create-for-rbac \

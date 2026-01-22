@@ -51,12 +51,12 @@ venv: ## 🔨 Set virtual env
 
 
 pip: ## 🔨 install required libraries/modules
-	@if [ -f requirements.txt ]; then \
+	@echo "[INFO] *** Runniing pip ..." && \
+	$(PIP) install --upgrade pip && \
+	if [ -f requirements.txt ]; then \
 		echo "Installing from file ...";  \
 		$(PIP) install -r requirements.txt; \
 	else  \
-		echo "Runniing pip ..."; \
-		$(PIP) install --upgrade pip; \
  		$(PIP) install flask; \
 		$(PIP) install dotenv; \
 		$(PIP) install requests; \
@@ -64,7 +64,7 @@ pip: ## 🔨 install required libraries/modules
 		$(PIP) install pytest-cov; \
 		$(PIP) install pytest-html; \
 		$(PIP) freeze > requirements.txt; \
-	fi; \
+	fi;  \
 	$(PIP) install -e .
 
 
