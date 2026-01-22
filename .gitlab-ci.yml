@@ -19,6 +19,9 @@ test_app:
     echo "[INFO] ***"
     pip install --upgrade pip 
     pip install -r requirements.txt
+    pip install -e . 
+    pytest -v 
+    pytest --cov
 
 
 build_image:
