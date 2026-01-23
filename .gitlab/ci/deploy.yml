@@ -11,6 +11,9 @@ deploy_dev:
     IMAGE_NAME: lmonzalvo/weather_app
     IMAGE_VERSION: latest
 
+  services:
+    - docker:20.10.16-dind
+    
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
 
