@@ -30,8 +30,8 @@ deploy_dev:
     - if: '$CI_COMMIT_BRANCH == "develop"'
 
 
-  create_az_rg:
-    stage: deploy
+create_az_rg:
+  stage: deploy
     needs: [deploy_dev]
   script: |
     echo "[INFO] ***"
