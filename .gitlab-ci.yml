@@ -9,6 +9,13 @@ stages:
   - build
   - deploy
 
+# Include separated workflows
+include:
+  - local: .gitlab/ci/test.yml
+  - local: .gitlab/ci/build.yml
+  - local: .gitlab/ci/deploy.yml
+
+
 test_app:
 
   stage: test

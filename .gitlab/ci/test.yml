@@ -1,0 +1,16 @@
+test_app:
+
+  stage: test
+  
+  image: python:3.11
+
+  script: |
+    echo "[INFO] ***"
+    echo "[INFO] *** Runniing pip ..."
+    echo "[INFO] ***"
+    pip install --upgrade pip 
+    pip install -r requirements.txt
+    pip install -e . 
+    pytest -v 
+    pytest --cov
+
