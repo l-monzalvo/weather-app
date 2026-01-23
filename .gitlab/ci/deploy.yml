@@ -7,6 +7,8 @@ deploy_dev:
     echo "[INFO] ***"
     echo "[INFO] *** deploying  in dev"
     echo "[INFO] ***"
+    apt update
+    apt install curl -y
     curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
   environment:
