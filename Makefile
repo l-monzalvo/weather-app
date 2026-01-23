@@ -126,11 +126,17 @@ health: ## 💚 health check
 	echo ""
 
 
+gl-token:	## ls GL TOKEN
+	@curl --header "PRIVATE-TOKEN: $${GITLAB_TOKEN}" https://gitlab.com/api/v4/user
+
+
+gl-defaul-branch: ## Make GitLab default branch
+	@curl --request PUT --header "PRIVATE-TOKEN: $${GITLAB_TOKEN}" \
+		"https://gitlab.com/api/v4/projects/77162197?default_branch=develop"
+
+
 envar:	## test env var
 	@echo "DOCKER_USER=$${DOCKER_USER}"
 	@echo "MAKEFILE_LIST=$(MAKEFILE_LIST)"
 	
-
-
-
 

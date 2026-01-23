@@ -72,6 +72,12 @@ Azure Portal -> Microsoft Entra ID ->
 az account show --query tenantId -o tsv
 az account tenant list -o table
 
+# Variables protegidas (muy importante)
+# Si marcas una variable como Protected:
+# NO estará disponible en branches no protegidos
+
+https://gitlab.com/-/user_settings/personal_access_tokens?page=1&state=active&sort=expires_asc
+
 
 
 
