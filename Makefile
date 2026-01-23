@@ -7,7 +7,7 @@ PYTHON := $(VENV)/bin/python3
 PYTEST := $(VENV)/bin/pytest
 PIP := $(VENV)/bin/pip3
 
-IMAGE_REPO := docker.io
+REGISTRY := docker.io
 IMAGE_NAME := lmonzalvo/weather_app
 IMAGE_VERSION  := latest
 
@@ -111,7 +111,7 @@ az-deploy:  ## 🚀 Deploy web app to Azure
 	az deployment group create --template-file deploy/webapp.bicep \
 		--resource-group $(AZURE_RES_GROUP) \
 		--parameters webappName=$(AZURE_SITE_NAME) \
-		--parameters webappImage=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_VERSION) -o table 
+		--parameters webappImage=$(REGISTRY)/$(IMAGE_NAME):$(IMAGE_VERSION) -o table 
 	@echo "### 🚀 Web app deployed to https://$(AZURE_SITE_NAME).azurewebsites.net/"
 
 
