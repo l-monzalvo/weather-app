@@ -2,14 +2,18 @@
 deploy_dev: 
 
   stage: deploy
-  image: ubuntu:22.04  
+  image: docker:20.10.16  
+
   variables:  
     AZURE_RES_GROUP: weather-app-rg
     AZURE_REGION: centralus
     REGISTRY: docker.io
     IMAGE_NAME: lmonzalvo/weather_app
     IMAGE_VERSION: latest
-  
+
+  before_script:
+    - docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
+
   script: |
     echo "[INFO] ***"
     echo "[INFO] *** Install required packages"
