@@ -3,6 +3,12 @@ deploy_dev:
 
   stage: deploy
   image: ubuntu:22.04  
+  variables:  
+    AZURE_RES_GROUP: weather-app-rg
+    AZURE_REGION: centralus
+    IMAGE_NAME: lmonzalvo/weather_app
+    IMAGE_VERSION: latest
+  
   script: |
     echo "[INFO] ***"
     echo "[INFO] *** deploying  in dev"
@@ -22,23 +28,20 @@ deploy_dev:
     az account set --subscription "$AZURE_SUBSCRIPTION_ID"
     az account show
     az account list -o table
+    az group create --resource-group ${AZURE_RES_GROUP} --location ${AZURE_REGION} -o table 
+    AZURE_SITE_NAME=weather-app-$(shell git rev-parse --short HEAD)
+    az deployment group create --template-file deploy/webapp.bicep \
+      --resource-group ${AZURE_RES_GROUP} \
+      --parameters webappName=${AZURE_SITE_NAME} \
+      --parameters webappImage=${IMAGE_VERSION}:${IMAGE_VERSION} -o table 
+    @echo "### 🚀 Web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
+
   environment:
     name: dev
 
   when: manual
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
-
-
-create_az_rg:
-  stage: deploy
-    needs: [deploy_dev]
-  script: |
-    echo "[INFO] ***"
-    echo "[INFO] *** Creating AZ RG"
-    echo "[INFO] ***"
-  environment:
-      name: dev
 
 
 deploy_prod: 
