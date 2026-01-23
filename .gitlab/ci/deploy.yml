@@ -10,10 +10,9 @@ deploy_dev:
   environment:
     name: dev
 
+  when: manual
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
-      when: manual
-  when: never
 
 
 deploy_prod: 
