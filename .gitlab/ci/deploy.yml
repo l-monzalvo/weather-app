@@ -29,7 +29,7 @@ deploy_dev:
     az account show
     az account list -o table
     az group create --resource-group ${AZURE_RES_GROUP} --location ${AZURE_REGION} -o table 
-    AZURE_SITE_NAME=weather-app-$(shell git rev-parse --short HEAD)
+    AZURE_SITE_NAME=weather-app-$(git rev-parse --short HEAD)
     az deployment group create --template-file deploy/webapp.bicep \
       --resource-group ${AZURE_RES_GROUP} \
       --parameters webappName=${AZURE_SITE_NAME} \
