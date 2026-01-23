@@ -12,6 +12,8 @@ deploy_dev:
 
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: manual
+  when: never
 
 
 deploy_prod: 
@@ -49,6 +51,8 @@ deploy_prod:
 
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  when: never
 
 
 #ssh-remote:
