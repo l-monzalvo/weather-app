@@ -12,13 +12,14 @@ deploy_dev:
   
   script: |
     echo "[INFO] ***"
-    echo "[INFO] *** deploying  in dev"
+    echo "[INFO] *** docker login"
     echo "[INFO] ***"
+    docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
     apt update
     apt install curl git libicu-dev -y
     curl -sL https://aka.ms/InstallAzureCLIDeb | bash
     echo "[INFO] ***"
-    echo "[INFO] *** Azure login ten:[${AZURE_TENANT_ID}] id:[$AZURE_CLIENT_ID]"
+    echo "[INFO] *** Azure login"
     echo "[INFO] ***"
     if [ -z "$AZURE_CLIENT_ID" ]; then echo "ERROR: AZURE_CLIENT_ID var undefined"; exit 1; fi
     az login \
@@ -29,13 +30,22 @@ deploy_dev:
     az account set --subscription "$AZURE_SUBSCRIPTION_ID"
     az account show
     az account list -o table
+    echo "[INFO] ***"
+    echo "[INFO] *** Creating Azure Resource Group"
+    echo "[INFO] ***"
     az group create --resource-group ${AZURE_RES_GROUP} --location ${AZURE_REGION} -o table 
+    echo "[INFO] ***"
+    echo "[INFO] *** Deploying add in MS Azure"
+    echo "[INFO] ***"
     AZURE_SITE_NAME=weather-app-$(git rev-parse --short HEAD)
     az deployment group create --template-file deploy/webapp.bicep \
       --resource-group ${AZURE_RES_GROUP} \
       --parameters webappName=${AZURE_SITE_NAME} \
       --parameters webappImage=${REGISTRY}/${IMAGE_VERSION}:${IMAGE_VERSION} -o table 
     echo "### 🚀 Web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
+    echo "[INFO] ***"
+    echo "[INFO] *** Done !"
+    echo "[INFO] ***"
 
   environment:
     name: dev
