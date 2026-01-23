@@ -2,7 +2,7 @@
 
 set_environment:
   stage: deploy
-  scipt:
+  script:
   - echo "Seteando Env"
 
 docker_login:
