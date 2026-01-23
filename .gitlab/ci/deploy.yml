@@ -3,8 +3,6 @@ deploy_dev:
 
   stage: deploy
   image: ubuntu:22.04  
-  before_script:
-    - chmod 400 $SSH_KEY_AZURE
   script: |
     echo "[INFO] ***"
     echo "[INFO] *** deploying  in dev"
