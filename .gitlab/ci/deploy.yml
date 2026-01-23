@@ -1,7 +1,20 @@
 
+
+set_environment:
+  stage: deploy
+  scipt:
+  - echo "Seteando Env"
+
+docker_login:
+  stage: deploy
+  needs: [set_environment]
+  script:
+  - echo "dokcer login"
+
 deploy_dev: 
 
   stage: deploy
+  needs: [docker_login]
   image: ubuntu:22.04
 
   variables:  
