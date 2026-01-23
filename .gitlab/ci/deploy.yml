@@ -34,7 +34,7 @@ deploy_dev:
     az deployment group create --template-file deploy/webapp.bicep \
       --resource-group ${AZURE_RES_GROUP} \
       --parameters webappName=${AZURE_SITE_NAME} \
-      --parameters webappImage=$(REGISTRY)/${IMAGE_VERSION}:${IMAGE_VERSION} -o table 
+      --parameters webappImage=${REGISTRY}/${IMAGE_VERSION}:${IMAGE_VERSION} -o table 
     echo "### 🚀 Web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
 
   environment:
