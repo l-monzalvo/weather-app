@@ -2,7 +2,7 @@
 deploy_dev: 
 
   stage: deploy
-  image: docker:20.10.16  
+  image: ubuntu:22.04
 
   variables:  
     AZURE_RES_GROUP: weather-app-rg
@@ -10,12 +10,6 @@ deploy_dev:
     REGISTRY: docker.io
     IMAGE_NAME: lmonzalvo/weather_app
     IMAGE_VERSION: latest
-
-  services:
-    - docker:20.10.16-dind
-    
-  before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
 
   script: |
     echo "[INFO] ***"
