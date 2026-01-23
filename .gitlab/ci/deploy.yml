@@ -15,12 +15,12 @@ deploy_dev:
     echo "[INFO] ***"
     az login \
       --service-principal \
-      -u "$AZURE_CLIENT_ID" \
-      -p "$AZURE_CLIENT_SECRET" \
+      -u "61f393d3-95c4-4bad-8e09-5d238e704677" \
+      -p "SD58Q~9WvYjfS0aYxPG0~6ylmUjGW3jFxFrrsaEl" \
       --tenant "bc4ee44a-38b5-462a-9269-1746d803f8e7"
-    az account set --subscription "$AZURE_SUBSCRIPTION_ID"
-    az account show
-    az account list -o table
+#    az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+#    az account show
+#    az account list -o table
   environment:
     name: dev
 
