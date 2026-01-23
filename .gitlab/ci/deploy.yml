@@ -14,7 +14,7 @@ deploy_dev:
     echo "[INFO] *** deploying  in dev"
     echo "[INFO] ***"
     apt update
-    apt install curl git -y
+    apt install curl git libicu-dev -y
     curl -sL https://aka.ms/InstallAzureCLIDeb | bash
     echo "[INFO] ***"
     echo "[INFO] *** Azure login ten:[${AZURE_TENANT_ID}] id:[$AZURE_CLIENT_ID]"
