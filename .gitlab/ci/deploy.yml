@@ -1,7 +1,7 @@
 
 deploy_dev: 
 
-  stage: deploy
+  stage: deploy:az-login
   image: ubuntu:22.04  
   script: |
     echo "[INFO] ***"
