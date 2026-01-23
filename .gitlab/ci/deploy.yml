@@ -12,11 +12,14 @@ deploy_dev:
   
   script: |
     echo "[INFO] ***"
+    echo "[INFO] *** Install required packages"
+    echo "[INFO] ***"
+    apt update
+    apt install curl git docker.io libicu-dev -y
+    echo "[INFO] ***"
     echo "[INFO] *** docker login"
     echo "[INFO] ***"
     docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
-    apt update
-    apt install curl git libicu-dev -y
     curl -sL https://aka.ms/InstallAzureCLIDeb | bash
     echo "[INFO] ***"
     echo "[INFO] *** Azure login"
