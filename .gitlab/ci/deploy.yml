@@ -1,0 +1,75 @@
+
+deploy_dev: 
+
+  stage: deploy
+  image: ubuntu:22.04  
+  before_script:
+    - chmod 400 $SSH_KEY_AZURE
+  script: |
+    echo "[INFO] ***"
+    echo "[INFO] *** deploying  in dev"
+    echo "[INFO] ***"
+  environment:
+    name: dev
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+
+
+deploy_prod: 
+
+  stage: deploy
+  image: ubuntu:22.04  
+  before_script:
+    - chmod 400 $SSH_KEY_AZURE
+  script: |
+    set -e
+    apt update > /dev/null
+    echo " "
+    echo "[INFO] ***"
+    echo "[INFO] *** Installing openssh client in local host"
+    echo "[INFO] ***"
+    echo " "
+    apt install openssh-client -y > /dev/null
+    echo " "
+    echo "[INFO] ***"
+    echo "[INFO] *** ssh to remote host $REMOTE_HOST"
+    echo "[INFO] ***"
+    echo " "
+    ssh -o StrictHostKeyChecking=no -i $SSH_KEY_AZURE $REMOTE_HOST '
+       sudo apt update && sudo apt install docker.io -y &&
+       sudo usermod -aG docker lmonzalvo &&
+       echo '[INFO] docker login' &&
+       docker login -u $DOCKER_USER -p $DOCKER_PASSWORD &&
+       echo '[INFO] ***' &&
+       [ "`docker ps -qa`" != "" ] && docker ps -aq | xargs docker stop | xargs docker rm || echo '[INFO] No image running found' &&
+       echo '[INFO] Running docker' &&
+       docker run -d -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development lmonzalvo/weather_app:latest
+    '
+  environment:
+    name: prod
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+
+#ssh-remote:
+#  stage: ssh 
+#  image: ubuntu:22.04
+#  before_script:
+#    - chmod 400 $SSH_KEY
+#  script:
+#    - apt update && apt install openssh-client -y
+#    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY $REMOTE_HOST "echo 'Hola $REMOTE_HOST'>/tmp/hi.txt"
+
+
+#deploy-local:
+#  stage: deploy-local
+#  image: docker:20.10.16
+#  services:
+#    - docker:20.10.16-dind
+#  variables:
+#    DOCKER_TLS_CERTDIR: "/certs"
+#  script:
+#    - docker run -p 8000:8000 -e FLASK_APP=src/run.py -e FLASK_ENV=development lmonzalvo/weather_app:latest
+
