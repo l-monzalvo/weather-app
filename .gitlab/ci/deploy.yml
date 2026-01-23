@@ -17,7 +17,7 @@ deploy_dev:
       --service-principal \
       -u "$AZURE_CLIENT_ID" \
       -p "$AZURE_CLIENT_SECRET" \
-      --tenant "${AZURE_TENANT_ID}"
+      --tenant "bc4ee44a-38b5-462a-9269-1746d803f8e7"
     az account set --subscription "$AZURE_SUBSCRIPTION_ID"
     az account show
     az account list -o table
