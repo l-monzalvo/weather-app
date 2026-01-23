@@ -6,6 +6,7 @@ deploy_dev:
   variables:  
     AZURE_RES_GROUP: weather-app-rg
     AZURE_REGION: centralus
+    REGISTRY: docker.io
     IMAGE_NAME: lmonzalvo/weather_app
     IMAGE_VERSION: latest
   
@@ -33,8 +34,8 @@ deploy_dev:
     az deployment group create --template-file deploy/webapp.bicep \
       --resource-group ${AZURE_RES_GROUP} \
       --parameters webappName=${AZURE_SITE_NAME} \
-      --parameters webappImage=${IMAGE_VERSION}:${IMAGE_VERSION} -o table 
-    @echo "### 🚀 Web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
+      --parameters webappImage=$(REGISTRY)/${IMAGE_VERSION}:${IMAGE_VERSION} -o table 
+    echo "### 🚀 Web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
 
   environment:
     name: dev
