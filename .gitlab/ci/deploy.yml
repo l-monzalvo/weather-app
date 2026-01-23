@@ -1,7 +1,7 @@
 
 deploy_dev: 
 
-  stage: deploy:az-login
+  stage: deploy
   image: ubuntu:22.04  
   script: |
     echo "[INFO] ***"
@@ -28,6 +28,17 @@ deploy_dev:
   when: manual
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
+
+
+  create_az_rg:
+    stage: deploy
+    needs[deploy_dev]
+  script: |
+    echo "[INFO] ***"
+    echo "[INFO] *** Creating AZ RG"
+    echo "[INFO] ***"
+  environment:
+      name: dev
 
 
 deploy_prod: 
