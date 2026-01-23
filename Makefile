@@ -99,6 +99,12 @@ image-push: ## Post image in docker hub
 	docker login -u $$DOCKER_USER -p $${DUCKER_ADMIN_TOKEN} && \
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)
 
+az-login: ## Login to Azure
+	az login \
+      --service-principal \
+      -u "$${AZURE_CLIENT_ID}" \
+      -p "$${AZURE_CLIENT_SECRET}" \
+      --tenant "$${AZURE_TENANT_ID}"
 
 az-deploy:  ## 🚀 Deploy web app to Azure  
 	az group create --resource-group $(AZURE_RES_GROUP) --location $(AZURE_REGION) -o table

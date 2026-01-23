@@ -11,7 +11,7 @@ deploy_dev:
     apt install curl -y
     curl -sL https://aka.ms/InstallAzureCLIDeb | bash
     echo "[INFO] ***"
-    echo "[INFO] *** Azure login ${AZURE_TENANT_ID}"
+    echo "[INFO] *** Azure login ten:[${AZURE_TENANT_ID}] id:[$AZURE_CLIENT_ID]"
     echo "[INFO] ***"
     az login \
       --service-principal \

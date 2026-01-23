@@ -53,6 +53,7 @@ git remote add origin	gitea@gitea.timeless.mx:lmonzalvo/weather-app.git
 
 curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
+# Create a Service Principal
 az ad sp create-for-rbac \
   --name gitea-ci-sp \
   --role Contributor \
@@ -64,6 +65,14 @@ az ad sp create-for-rbac \
   "password": "SD58Q~9WvYjfS0aYxPG0~6ylmUjGW3jFxFrrsaEl",
   "tenant": "bc4ee44a-38b5-462a-9269-1746d803f8e7"
 }
+
+# Query tenantID
+Azure Portal -> Microsoft Entra ID ->
+
+az account show --query tenantId -o tsv
+az account tenant list -o table
+
+
 
 
 To use the access token from your Docker CLI client:
