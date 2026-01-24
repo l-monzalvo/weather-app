@@ -21,10 +21,7 @@ deploy_dev:
 
   - echo "[INFO] *** Docker login"
   - docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
-  - if [ -z "$AZURE_CLIENT_ID" ]; then 
-      echo "ERROR! AZURE_CLIENT_ID var undefined" 
-      exit 1 
-    fi
+  - [ -z "$AZURE_CLIENT_ID" ] && echo "ERROR! AZURE_CLIENT_ID var undefined" &&  exit 1
   - echo "[INFO] *** Azure login"
   - az login \
       --service-principal \
