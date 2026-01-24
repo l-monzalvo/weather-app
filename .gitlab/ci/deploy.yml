@@ -16,27 +16,34 @@ deploy_dev:
   - apt update
   - apt install curl git docker.io libicu-dev -y
   - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
-
-  script:
-
   - echo "[INFO] *** Docker login"
-  - docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
-  - if [ -z "$AZURE_CLIENT_ID" ]; then echo "ERROR! AZURE_CLIENT_ID var undefined"; exit 1; fi
-  - echo "[INFO] *** Azure login"
-  - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT_ID
-  - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
-  - az account show
-  - az account list -o table
-  - echo "[INFO] *** Creating Azure Resource Group"
-  - az group create --resource-group ${AZURE_RES_GROUP} --location ${AZURE_REGION} -o table 
-  - echo "[INFO] *** Deploying add in MS Azure"
-  - AZURE_SITE_NAME=weather-app-$(git rev-parse --short HEAD)
-  - az deployment group create --template-file deploy/webapp.bicep \
+    docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
+
+  script: |
+    if [ -z "$AZURE_CLIENT_ID" ]; then \
+      echo "ERROR! AZURE_CLIENT_ID var undefined" \
+      exit 1 \
+    fi
+    echo "[INFO] *** Azure login"
+    az login \
+      --service-principal \
+      -u $AZURE_CLIENT_ID \
+      -p $AZURE_CLIENT_SECRET \
+      --tenant $AZURE_TENANT_ID
+    az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+    az account show
+    az account list -o table
+    echo "[INFO] *** Creating Azure Resource Group"
+    az group create --resource-group ${AZURE_RES_GROUP} \
+      --location ${AZURE_REGION} -o table 
+    echo "[INFO] *** Deploying add in MS Azure"
+    AZURE_SITE_NAME=weather-app-$(git rev-parse --short HEAD)
+    az deployment group create --template-file deploy/webapp.bicep \
       --resource-group ${AZURE_RES_GROUP} \
       --parameters webappName=${AZURE_SITE_NAME} \
       --parameters webappImage=${REGISTRY}/${IMAGE_NAME}:${IMAGE_VERSION} -o table 
-  - echo "### Web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
-  - echo "[INFO] *** Done"
+    echo "### Web app deployed to https://${AZURE_SITE_NAME}.azurewebsites.net/"
+    echo "[INFO] *** Done"
   environment:
     name: dev
 
