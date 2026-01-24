@@ -19,7 +19,7 @@ azure-login:
   needs: [docker_login]
   script:
   - if [ -z "$AZURE_CLIENT_ID" ]; \
-      then echo "ERROR: AZURE_CLIENT_ID var undefined"; \
+      then echo "ERROR! AZURE_CLIENT_ID var undefined"; \
       exit 1; \
     fi
   - az login \
