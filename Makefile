@@ -99,6 +99,13 @@ image-push: ## Post image in docker hub
 	docker login -u $$DOCKER_USER -p $${DUCKER_ADMIN_TOKEN} && \
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)
 
+
+image-push-gitea: ## Post image in gitea registry
+	echo "$${GITEA_ACCESS_TOKEN}" | \
+		docker login gitea.timeless.mx:3030 \
+			-u $${GITEA_USER} --password-stdin
+
+
 az-login: ## Login to Azure
 	az login \
       --service-principal \

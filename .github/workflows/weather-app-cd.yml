@@ -42,7 +42,8 @@ jobs:
 
     - name: Login to Gitea Registry
       run: |
-        echo "${{ secrets.PKG_ACCESS_TOKEN }}" | docker login gitea.timeless.mx:3030 \
+        echo "${{ secrets.PKG_ACCESS_TOKEN }}" | \
+        docker login gitea.timeless.mx:3030 \
           -u  ${{ secrets.PKG_USER }} --password-stdin
 
 
