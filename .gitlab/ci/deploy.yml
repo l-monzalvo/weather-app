@@ -52,7 +52,6 @@ deploy_dev:
 deploy_dev: 
 
   stage: deploy
-  needs: [azure_login]
   image: ubuntu:22.04
 
   variables:  
