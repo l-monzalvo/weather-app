@@ -1,16 +1,37 @@
 
-
 set_environment:
   stage: deploy
   script:
-  - echo "Seteando Env"
+  - apt update
+  - apt install curl git docker.io libicu-dev -y
+  - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
+
 
 docker_login:
   stage: deploy
   needs: [set_environment]
   script:
-  - echo "dokcer login"
+  - docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
+  
 
+azure-login:
+  stage: deploy
+  needs: [docker_login]
+  script:
+  - if [ -z "$AZURE_CLIENT_ID" ]; \
+      then echo "ERROR: AZURE_CLIENT_ID var undefined"; \
+      exit 1; \
+    fi
+  - az login \
+      --service-principal \
+      -u $AZURE_CLIENT_ID \
+      -p $AZURE_CLIENT_SECRET \
+      --tenant $AZURE_TENANT_ID
+  - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+  - az account show
+  - az account list -o table
+    
+    
 deploy_dev: 
 
   stage: deploy
