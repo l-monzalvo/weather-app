@@ -15,7 +15,7 @@ docker_login:
   - docker login -u $DOCKER_USER -p $DOCKER_ADMIN_TOKEN
   
 
-azure-login:
+azure_login:
   stage: deploy
   needs: [docker_login]
   script:
