@@ -1,6 +1,7 @@
 
 set_environment:
   stage: deploy
+  image: ubuntu:22.04
   script:
   - apt update
   - apt install curl git docker.io libicu-dev -y
@@ -35,7 +36,7 @@ azure-login:
 deploy_dev: 
 
   stage: deploy
-  needs: [docker_login]
+  needs: [azure_login]
   image: ubuntu:22.04
 
   variables:  
