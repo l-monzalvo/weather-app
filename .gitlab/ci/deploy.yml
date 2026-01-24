@@ -25,7 +25,6 @@ deploy_dev:
       then echo "ERROR! AZURE_CLIENT_ID var undefined"; \
       exit 1; \
     fi
-
   - echo "[INFO] *** Azure login"
   - az login \
       --service-principal \
@@ -35,11 +34,9 @@ deploy_dev:
   - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
   - az account show
   - az account list -o table
-
   - echo "[INFO] *** Creating Azure Resource Group"
   - az group create --resource-group ${AZURE_RES_GROUP} \
       --location ${AZURE_REGION} -o table
-
   - echo "[INFO] *** Deploying add in MS Azure"
   - AZURE_SITE_NAME=weather-app-$(git rev-parse --short HEAD)
   - az deployment group create --template-file deploy/webapp.bicep \
