@@ -43,6 +43,11 @@ ssh -i ./ssh/azure_vm_key lmonzalvo@132.196.99.142
 
 git remote -v
 
+# Git
+origin	git@lenovo-lms:/srv/git/python-webapps/weather-app.git
+
+git remote add origin	git@lenovo-lms:/srv/git/python-webapps/weather-app.git
+
 # Gitlab
 origin	git@gitlab.com:lmonzalvo-group/weather_app.git (fetch)
 
