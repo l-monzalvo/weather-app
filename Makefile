@@ -7,7 +7,7 @@ PYTHON := $(VENV)/bin/python3
 PYTEST := $(VENV)/bin/pytest
 PIP := $(VENV)/bin/pip3
 
-IMAGE_REPO := docker.io
+REGISTRY := docker.io
 IMAGE_NAME := lmonzalvo/weather_app
 IMAGE_VERSION  := latest
 
@@ -51,12 +51,12 @@ venv: ## 🔨 Set virtual env
 
 
 pip: ## 🔨 install required libraries/modules
-	@if [ -f requirements.txt ]; then \
+	@echo "[INFO] *** Runniing pip ..." && \
+	$(PIP) install --upgrade pip && \
+	if [ -f requirements.txt ]; then \
 		echo "Installing from file ...";  \
 		$(PIP) install -r requirements.txt; \
 	else  \
-		echo "Runniing pip ..."; \
-		$(PIP) install --upgrade pip; \
  		$(PIP) install flask; \
 		$(PIP) install dotenv; \
 		$(PIP) install requests; \
@@ -64,7 +64,7 @@ pip: ## 🔨 install required libraries/modules
 		$(PIP) install pytest-cov; \
 		$(PIP) install pytest-html; \
 		$(PIP) freeze > requirements.txt; \
-	fi; \
+	fi;  \
 	$(PIP) install -e .
 
 
@@ -99,13 +99,19 @@ image-push: ## Post image in docker hub
 	docker login -u $$DOCKER_USER -p $${DUCKER_ADMIN_TOKEN} && \
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)
 
+az-login: ## Login to Azure
+	az login \
+      --service-principal \
+      -u "$${AZURE_CLIENT_ID}" \
+      -p "$${AZURE_CLIENT_SECRET}" \
+      --tenant "$${AZURE_TENANT_ID}"
 
 az-deploy:  ## 🚀 Deploy web app to Azure  
 	az group create --resource-group $(AZURE_RES_GROUP) --location $(AZURE_REGION) -o table
 	az deployment group create --template-file deploy/webapp.bicep \
 		--resource-group $(AZURE_RES_GROUP) \
 		--parameters webappName=$(AZURE_SITE_NAME) \
-		--parameters webappImage=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_VERSION) -o table 
+		--parameters webappImage=$(REGISTRY)/$(IMAGE_NAME):$(IMAGE_VERSION) -o table 
 	@echo "### 🚀 Web app deployed to https://$(AZURE_SITE_NAME).azurewebsites.net/"
 
 
@@ -120,11 +126,17 @@ health: ## 💚 health check
 	echo ""
 
 
+gl-token:	## ls GL TOKEN
+	@curl --header "PRIVATE-TOKEN: $${GITLAB_TOKEN}" https://gitlab.com/api/v4/user
+
+
+gl-defaul-branch: ## Make GitLab default branch
+	@curl --request PUT --header "PRIVATE-TOKEN: $${GITLAB_TOKEN}" \
+		"https://gitlab.com/api/v4/projects/77162197?default_branch=develop"
+
+
 envar:	## test env var
 	@echo "DOCKER_USER=$${DOCKER_USER}"
 	@echo "MAKEFILE_LIST=$(MAKEFILE_LIST)"
 	
-
-
-
 

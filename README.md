@@ -36,19 +36,6 @@ weather_app
 ├── README.md
 └── requirements.txt
 
-#
-# Create virtual env and activate it
-#
-
-python3 -m venv .venv
-. .venv/bin/activate
-
-pip3 install Flask
-pip3 freeze > requirements.txt
-
-pip3 install -Ur requirements.txt
-
-
 http://132.196.99.142:8000/
 
 ssh -i ./ssh/azure_vm_key lmonzalvo@132.196.99.142  
@@ -56,14 +43,22 @@ ssh -i ./ssh/azure_vm_key lmonzalvo@132.196.99.142
 
 git remote -v
 
+# Git
+origin	git@lenovo-lms:/srv/git/python-webapps/weather-app.git
+
+git remote add origin	git@lenovo-lms:/srv/git/python-webapps/weather-app.git
+
+# Gitlab
 origin	git@gitlab.com:lmonzalvo-group/weather_app.git (fetch)
-origin	git@gitlab.com:lmonzalvo-group/weather_app.git (push)
 
-origin	git@192.168.100.83:lmonzalvo/weather-app.git (fetch)
+git remote add origin	git@gitlab.com:lmonzalvo-group/weather_app.git
 
-git@192.168.100.83:lmonzalvo/weather-app.git
+# Gitea:
+git remote add origin	gitea@gitea.timeless.mx:lmonzalvo/weather-app.git
 
+curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
+# Create a Service Principal
 az ad sp create-for-rbac \
   --name gitea-ci-sp \
   --role Contributor \
@@ -75,6 +70,20 @@ az ad sp create-for-rbac \
   "password": "SD58Q~9WvYjfS0aYxPG0~6ylmUjGW3jFxFrrsaEl",
   "tenant": "bc4ee44a-38b5-462a-9269-1746d803f8e7"
 }
+
+# Query tenantID
+Azure Portal -> Microsoft Entra ID ->
+
+az account show --query tenantId -o tsv
+az account tenant list -o table
+
+# Variables protegidas (muy importante)
+# Si marcas una variable como Protected:
+# NO estará disponible en branches no protegidos
+
+https://gitlab.com/-/user_settings/personal_access_tokens?page=1&state=active&sort=expires_asc
+
+
 
 
 To use the access token from your Docker CLI client:

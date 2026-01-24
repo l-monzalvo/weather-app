@@ -1,0 +1,39 @@
+build_image_dev:
+
+  stage: build
+  image: docker:20.10.16
+
+  services:
+    - docker:20.10.16-dind
+
+  script:
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+
+  environment:
+    name: dev
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+
+
+build_image_prod:
+
+  stage: build
+  image: docker:20.10.16
+
+  services:
+    - docker:20.10.16-dind
+
+  before_script:
+    - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
+
+  script:
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+
+  environment:
+    name: prod
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
